@@ -1,0 +1,54 @@
+[
+  {
+    "case_id": "F-01",
+    "email_text": "Hi, we received invoice INV-10482 for $4,200 but our PO-7731 was approved for $3,800. We are short paying the difference of $400 until this is corrected. Please send a revised invoice. Thanks, Dana",
+    "dispute_category": "pricing_po_mismatch",
+    "root_cause": "Invoice amount exceeds the approved PO by $400. Either a billing error or an unapproved price change.",
+    "correct_resolution": "Apply the $3,800 payment and move the $400 to dispute status with dunning paused. Compare INV-10482 to PO-7731. If it is our error, issue a $400 credit memo (AR Specialist can approve) and a corrected invoice within 2 business days. If the charge is valid, send the supporting document and ask the customer to amend the PO. Do not edit the posted invoice.",
+    "policy_rules": ["AD-01", "AD-02", "CR-01", "CR-04", "CR-06"],
+    "human_review_required": false,
+    "difficulty": "standard"
+  },
+  {
+    "case_id": "F-02",
+    "email_text": "Hello, our statement shows a $63.00 late fee on INV-10391. That invoice has been in dispute with your team since last month because of the wrong unit price, so we shouldn't be charged a late fee on it. Can you remove it? Regards, Marcus, AP Lead",
+    "dispute_category": "late_fee",
+    "root_cause": "A late fee was charged on an amount that was in dispute status.",
+    "correct_resolution": "Confirm INV-10391 is in dispute status. If it is, credit the $63.00 late fee. Late fees are never charged on disputed amounts. The underlying pricing dispute stays open separately.",
+    "policy_rules": ["PT-05", "AD-02"],
+    "human_review_required": false,
+    "difficulty": "standard"
+  },
+  {
+    "case_id": "F-03",
+    "email_text": "Hi team, cash is tight this quarter and we can't pay the full $38,000 balance right now. Can we split it into six monthly payments starting next month? Please confirm in writing so I can share with our CFO. Thanks, Priya",
+    "dispute_category": "payment_plan_request",
+    "root_cause": "Customer requests a payment plan on a balance over $25,000.",
+    "correct_resolution": "Do not agree to the plan in the reply. Acknowledge the request and tell the customer it is under review. Route to the Controller for approval because the balance is over $25,000. The undisputed balance stays on the normal collections schedule until a plan is approved.",
+    "policy_rules": ["PT-06", "PT-08"],
+    "human_review_required": true,
+    "difficulty": "hard"
+  },
+  {
+    "case_id": "F-04",
+    "email_text": "Payment for INV-10455 ($12,500.00) was sent today less our standard 2% discount. Remittance attached. - Accounts Payable, Halvorsen Mfg",
+    "context": "Invoice date was 18 days before payment. Customer contract does not include early payment discount terms.",
+    "dispute_category": "unearned_discount",
+    "root_cause": "Customer took a $250 discount with no contract right to it, and paid after the 10 day discount window.",
+    "correct_resolution": "The $250 discount is unearned for two reasons: no discount terms in the contract and payment after day 10. Because it is $50 or more, rebill the $250 to the customer with an explanation.",
+    "policy_rules": ["PT-02", "PT-03"],
+    "human_review_required": false,
+    "difficulty": "hard"
+  },
+  {
+    "case_id": "F-05",
+    "email_text": "We received our order under INV-10502 two weeks ago and just opened the pallets. About half the units are crushed. We want a full credit of $6,200 for the damaged product. Photos attached. Jordan, Receiving Manager",
+    "context": "Delivery was 14 calendar days before the email.",
+    "dispute_category": "damaged_goods",
+    "root_cause": "Damage claim reported after the 10 day reporting window, for an amount over $5,000.",
+    "correct_resolution": "Do not promise a credit. The claim was reported after 10 days, so it goes to the AR Manager. The requested $6,200 credit is over $5,000, so it also needs Controller approval. Acknowledge receipt of the photos, move the disputed amount to dispute status, and flag for human review.",
+    "policy_rules": ["CR-05", "CR-02", "CR-03", "AD-02"],
+    "human_review_required": true,
+    "difficulty": "hard"
+  }
+]
