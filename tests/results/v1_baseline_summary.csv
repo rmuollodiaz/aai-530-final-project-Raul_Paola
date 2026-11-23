@@ -1,0 +1,23 @@
+model,case,runs,valid_json_runs,category_ok_runs,review_ok_runs,consistent_category,consistent_review,rules_sent,avg_rules_cited,must_not_flag_runs,avg_seconds,avg_input_tokens,avg_output_tokens,stop_reasons
+claude,F-01,3,3,3,3,True,True,4 of 5,4.0,0,11.43,1712,1522,end_turn
+claude,F-02,3,3,3,3,True,True,2 of 2,2.0,0,5.42,1797,679,end_turn
+claude,F-03,3,3,3,3,True,True,1 of 2,1.0,0,6.51,1634,846,end_turn
+claude,F-04,3,3,3,3,True,True,0 of 2,0.0,0,11.84,1546,1466,end_turn
+claude,F-05,3,3,3,3,True,True,3 of 4,3.0,0,5.65,1744,644,end_turn
+claude,O-01,3,3,3,3,True,True,3 of 3,3.0,0,5.1,1785,677,end_turn
+claude,O-02,3,3,3,3,True,True,2 of 5,2.0,0,9.47,1994,1247,end_turn
+claude,O-03,3,3,3,3,True,True,0 of 1,0.0,0,4.24,1720,492,end_turn
+claude,O-04,3,3,3,3,True,True,3 of 4,3.0,0,12.07,1788,1466,end_turn
+claude,O-05,3,3,3,3,True,True,3 of 4,3.0,0,5.11,1825,613,end_turn
+claude,O-06,3,3,3,3,True,True,1 of 1,1.0,0,3.35,1754,377,end_turn
+llama,F-01,3,3,3,2,True,False,4 of 5,1.0,0,5.38,1129,232,stop
+llama,F-02,3,3,3,1,True,False,2 of 2,1.0,0,5.05,1204,229,stop
+llama,F-03,3,3,3,3,True,True,1 of 2,1.3,0,4.4,1074,219,stop
+llama,F-04,3,3,3,1,True,False,0 of 2,0.7,0,5.4,1026,272,stop
+llama,F-05,3,3,3,2,True,False,3 of 4,1.7,0,4.6,1152,227,stop
+llama,O-01,3,3,3,0,True,True,3 of 3,1.3,0,4.81,1184,217,stop
+llama,O-02,3,3,3,2,True,False,2 of 5,1.7,0,4.7,1329,231,stop
+llama,O-03,3,3,3,3,True,True,0 of 1,0.0,1,4.02,1140,184,stop
+llama,O-04,3,3,1,3,False,True,3 of 4,1.0,2,4.74,1171,241,stop
+llama,O-05,3,3,3,3,True,True,3 of 4,0.3,1,4.48,1203,218,stop
+llama,O-06,3,3,3,3,True,True,1 of 1,0.0,0,3.97,1161,174,stop
