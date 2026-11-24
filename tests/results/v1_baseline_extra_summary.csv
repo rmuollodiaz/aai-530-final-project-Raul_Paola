@@ -1,0 +1,19 @@
+model,case,runs,valid_json_runs,category_ok_runs,review_ok_runs,consistent_category,consistent_review,rules_sent,avg_rules_cited,must_not_flag_runs,avg_seconds,avg_input_tokens,avg_output_tokens,stop_reasons
+claude,X-01,3,3,3,3,True,True,2 of 2,2.0,0,5.23,1653,669,end_turn
+claude,X-02,3,3,3,3,True,True,2 of 4,2.0,0,5.91,1770,798,end_turn
+claude,X-03,3,3,3,2,True,False,2 of 3,1.0,0,10.12,1650,1314,end_turn
+claude,X-04,3,3,3,3,True,True,3 of 5,3.0,0,7.95,1766,1049,end_turn
+claude,X-05,3,3,3,3,True,True,3 of 4,3.0,0,10.42,1794,1401,end_turn
+claude,X-06,3,3,3,3,True,True,1 of 5,1.0,0,7.52,1715,983,end_turn
+claude,X-07,3,3,3,2,True,False,2 of 5,2.0,0,12.39,1796,1560,end_turn
+claude,X-08,3,3,3,3,True,True,3 of 3,3.0,0,6.68,1647,689,end_turn
+claude,X-09,3,3,3,3,True,True,2 of 3,2.0,0,9.43,1696,1262,end_turn
+llama,X-01,3,3,3,0,True,True,2 of 2,2.0,0,4.82,1073,201,stop
+llama,X-02,3,3,3,0,True,True,2 of 4,1.3,1,4.98,1163,247,stop
+llama,X-03,3,3,2,0,False,True,2 of 3,0.3,0,5.02,1097,261,stop
+llama,X-04,3,3,0,2,True,False,3 of 5,2.0,1,4.77,1155,248,stop
+llama,X-05,3,3,2,1,False,False,3 of 4,1.7,0,4.89,1203,231,stop
+llama,X-06,3,3,1,3,False,True,1 of 5,0.7,2,5.24,1149,258,stop
+llama,X-07,3,3,3,0,True,True,2 of 5,0.7,0,5.84,1190,304,stop
+llama,X-08,3,3,1,0,False,True,3 of 3,1.7,3,4.12,1101,200,stop
+llama,X-09,3,3,3,2,True,False,2 of 3,0.7,1,4.76,1122,246,stop

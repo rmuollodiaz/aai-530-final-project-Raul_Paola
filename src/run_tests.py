@@ -16,7 +16,7 @@ import triage
 # ---------- settings: change these for each run ----------
 
 #name used for the result files, for example v1_baseline or v2_retrieval
-run_label = "v1_baseline"
+run_label = "v1_baseline_extra"
 
 #which prompt file and retrieval version to use
 prompt_file = "system_prompt_v1.md"
@@ -27,7 +27,7 @@ models = ["claude", "llama"]
 runs_per_case = 3
 
 #test files to load from the tests folder
-test_files = ["test_cases_finance.json", "test_cases_order_to_cash.json"]
+test_files = ["test_cases_extra.json"]
 
 #set to False to skip the must_not pre-check and save api calls
 use_must_not_check = True
