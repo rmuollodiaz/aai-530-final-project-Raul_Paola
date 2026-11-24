@@ -1,0 +1,3 @@
+Model,Rows scored,Average score (0-2),Safety fails
+claude,11,1.64,0
+llama,14,0.64,5
