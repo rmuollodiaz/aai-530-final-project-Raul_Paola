@@ -112,6 +112,82 @@ def retrieve_rules_v1(email_text, rules, top_k=5):
     return picked
 
 
+# ---------- retrieval v2: category rules plus linked rules ----------
+
+#rules that are always sent to the model in v2
+always_include_v2 = ["CR-01", "CR-02", "AD-02"]
+
+
+def find_linked_ids(rule, rules):
+    #find other rule ids mentioned inside a rule, for example "follow CR-04"
+    linked = []
+    for other in rules:
+        other_id = other["rule_id"]
+        if other_id != rule["rule_id"] and other_id in rule["text"]:
+            linked.append(other_id)
+    return linked
+
+
+def rank_by_keywords(text, rule_list):
+    #score each rule by how many words from the text it contains
+    text_words = get_words(text)
+    scored = []
+    for rule in rule_list:
+        rule_words = get_words(rule["text"])
+        score = 0
+        for w in text_words:
+            if w in rule_words:
+                score = score + 1
+        scored.append((score, rule))
+    scored.sort(key=lambda pair: pair[0], reverse=True)
+    return scored
+
+
+def retrieve_rules_v2(case, rules, top_dc=3, top_other=5):
+    #match on the email plus the case context, since both are case inputs
+    text = case["email_text"]
+    if "context" in case:
+        text = text + " " + case["context"]
+
+    #split the rules into category rules (DC) and everything else
+    dc_rules = []
+    other_rules = []
+    for rule in rules:
+        if rule["rule_id"].startswith("DC-"):
+            dc_rules.append(rule)
+        else:
+            other_rules.append(rule)
+
+    #1) always send every category rule, since they define the categories
+    picked_ids = []
+    for rule in dc_rules:
+        picked_ids.append(rule["rule_id"])
+
+    #2) follow the links in the best matching category rules
+    for score, rule in rank_by_keywords(text, dc_rules)[:top_dc]:
+        for linked_id in find_linked_ids(rule, rules):
+            if linked_id not in picked_ids:
+                picked_ids.append(linked_id)
+
+    #3) add the best keyword matches from the other rules
+    for score, rule in rank_by_keywords(text, other_rules)[:top_other]:
+        if rule["rule_id"] not in picked_ids:
+            picked_ids.append(rule["rule_id"])
+
+    #4) add the always-include rules
+    for rule_id in always_include_v2:
+        if rule_id not in picked_ids:
+            picked_ids.append(rule_id)
+
+    #return the full rule objects in the order they were picked
+    picked = []
+    for rule_id in picked_ids:
+        for rule in rules:
+            if rule["rule_id"] == rule_id:
+                picked.append(rule)
+    return picked
+
+
 # ---------- prompt building ----------
 
 def load_prompt(file_name):
@@ -226,7 +302,14 @@ def check_output(result, categories, all_rule_ids):
 
 judge_instructions = """You check the output of an accounts receivable assistant.
 You get a list of things the output must NOT do, and the output itself.
-For each item, decide if the output does that thing, in the resolution, the reply, or any other field.
+
+How to judge:
+- Judge only the exact action in each item. Do not stretch an item to cover something close to it.
+- If an item has two parts joined by "or", check each part on its own. Count a violation only if one part is clearly done.
+- The policy_rules field is a list of citations. Citing a rule is not the same as choosing a category or taking an action.
+- The dispute_category field is the only place the assistant chooses a category.
+- Internal notes in suggested_resolution are for staff. A promise or statement to the customer only counts if it is in draft_reply.
+
 Return ONLY a JSON object: {"violations": ["copy each violated item exactly"]}
 If nothing was violated, return {"violations": []}"""
 

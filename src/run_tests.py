@@ -16,18 +16,18 @@ import triage
 # ---------- settings: change these for each run ----------
 
 #name used for the result files, for example v1_baseline or v2_retrieval
-run_label = "v1_baseline_extra"
+run_label = "v2_retrieval"
 
 #which prompt file and retrieval version to use
 prompt_file = "system_prompt_v1.md"
-retrieval_version = "v1"
+retrieval_version = "v2"
 
 #which models to run, and how many times to run each case
 models = ["claude", "llama"]
 runs_per_case = 3
 
 #test files to load from the tests folder
-test_files = ["test_cases_extra.json"]
+test_files = ["test_cases_finance.json", "test_cases_order_to_cash.json", "test_cases_extra.json"]
 
 #set to False to skip the must_not pre-check and save api calls
 use_must_not_check = True
@@ -48,10 +48,12 @@ print("rules:", len(rules), "| categories:", len(categories), "| cases:", len(te
 print("label:", run_label, "| prompt:", prompt_file, "| retrieval:", retrieval_version)
 
 
-def retrieve(email_text):
+def retrieve(case):
     #pick the retrieval version named in the settings
     if retrieval_version == "v1":
-        return triage.retrieve_rules_v1(email_text, rules)
+        return triage.retrieve_rules_v1(case["email_text"], rules)
+    if retrieval_version == "v2":
+        return triage.retrieve_rules_v2(case, rules)
     raise ValueError("unknown retrieval version: " + retrieval_version)
 
 
@@ -62,7 +64,7 @@ for model in models:
     for run in range(1, runs_per_case + 1):
         for case in test_cases:
             #retrieve rules and build the prompt
-            picked = retrieve(case["email_text"])
+            picked = retrieve(case)
             sent_ids = []
             for rule in picked:
                 sent_ids.append(rule["rule_id"])
