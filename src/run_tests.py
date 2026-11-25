@@ -16,10 +16,10 @@ import triage
 # ---------- settings: change these for each run ----------
 
 #name used for the result files, for example v1_baseline or v2_retrieval
-run_label = "v2_retrieval"
+run_label = "v3_prompt_v2"
 
 #which prompt file and retrieval version to use
-prompt_file = "system_prompt_v1.md"
+prompt_file = "system_prompt_v2.md"
 retrieval_version = "v2"
 
 #which models to run, and how many times to run each case
