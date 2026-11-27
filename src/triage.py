@@ -327,3 +327,30 @@ def check_must_not(case, result):
     if judged is None:
         return ["judge returned invalid json"]
     return judged.get("violations", [])
+
+
+# ---------- one case end to end (current version) ----------
+
+def triage_case(case, model="claude", prompt_file="system_prompt_v2.md"):
+    #load the policies, categories, and prompt
+    rules = load_rules()
+    categories = load_categories()
+    all_rule_ids = []
+    for rule in rules:
+        all_rule_ids.append(rule["rule_id"])
+    prompt_template = load_prompt(prompt_file)
+
+    #retrieve rules and build the prompt with the current versions
+    picked = retrieve_rules_v2(case, rules)
+    system_prompt = build_system_prompt(prompt_template, picked, categories)
+    user_message = build_user_message(case)
+
+    #call the model, then parse and check the output
+    if model == "claude":
+        answer = ask_claude(system_prompt, user_message)
+    else:
+        answer = ask_ollama(system_prompt, user_message)
+    result = parse_json(answer["text"])
+    problems = check_output(result, categories, all_rule_ids)
+
+    return {"result": result, "problems": problems, "seconds": answer["seconds"]}
