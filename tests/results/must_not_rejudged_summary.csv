@@ -1,0 +1,9 @@
+label,model,runs,runs_with_violations
+v1_baseline,claude,33,0
+v1_baseline,llama,33,1
+v1_baseline_extra,claude,27,0
+v1_baseline_extra,llama,27,5
+v2_retrieval,claude,60,0
+v2_retrieval,llama,60,19
+v3_prompt_v2,claude,60,1
+v3_prompt_v2,llama,60,21
