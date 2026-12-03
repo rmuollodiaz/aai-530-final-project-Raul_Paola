@@ -1,0 +1,10 @@
+Case,Expected category,Key rules,Human review required,Paola decision,Paola notes
+X-01,tax_dispute,"DC-08, AD-05",False,OK,
+X-02,freight_dispute,"DC-09, AD-06, CR-04, CR-01",False,OK,
+X-03,unexplained_deduction,"DC-11, AD-01, AD-03",False,OK,"Rebill, no credit, so no human review flag is correct."
+X-04,short_shipment,"DC-04, CR-05, CR-03, CR-02, AD-02",True,OK,
+X-05,contract_price_mismatch,"DC-02, PR-02, CR-04, CR-01",False,OK,
+X-06,pricing_po_mismatch,"DC-01, PR-04, CR-04, CR-02, CR-01",True,OK,
+X-07,freight_dispute,"DC-15, DC-09, AD-06, PT-05, CR-04",False,OK,
+X-08,unearned_discount,"DC-06, PT-02, PT-03",True,OK,
+X-09,duplicate_payment,"DC-10, AD-07, CR-07",False,Changed,Assistant holds the extra payment and offers to apply it. The specialist reviews and applies it. Review flag stays false.
