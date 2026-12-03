@@ -1,1 +1,1 @@
-n/a
+A separate AI Interaction Log is not required for this course. Professor Marbut confirmed in the course Slack channel on Oct 22, 2026 that the AI use reflection in each assignment replaces it. AI use is described in the AI tools section and the AI use and ethics reflection of the project documentation.
